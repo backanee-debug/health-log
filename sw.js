@@ -3,7 +3,7 @@ const CACHE = "health-log";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "icon.png"]))); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin || /karta/.test(new URL(e.request.url).pathname)) return;
   const key = e.request.mode === "navigate" ? "./" : e.request.url;
   e.respondWith((async () => {
     const saved = await caches.match(key);
